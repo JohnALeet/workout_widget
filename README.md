@@ -76,7 +76,7 @@ Renaming an exercise moves its weight log to the new name.
 | --- | --- | --- |
 | Where | `todays-workout.apk`, source in [`android/`](android) | `widget.js` and `widget.json` |
 | Needs | Android 8 or later | The Claude app on Android 12 or later, on a plan with widgets |
-| Custom workouts | Editor and profiles, up to 30 exercises a day | Editor and up to 6 plans of your own, 20 exercises a day |
+| Custom workouts | Editor and up to 30 profiles | Editor and up to 6 plans of your own |
 | Share a profile | Yes, as text | No |
 
 The Claude widget came first. Its code runs only inside the Claude app, so the Android app is a separate version with the same plans. The two don't share data.
