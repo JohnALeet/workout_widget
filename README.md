@@ -1,12 +1,16 @@
 # Today's Workout
 
-A 6-day lifting plan on your Android home screen, with check-offs and a weight log for every lift.
+A 6-day lifting plan on your Android home screen, with check-offs, a weight log for every lift, and profiles for workouts of your own.
 
 **[Download the Android app (APK)](https://github.com/JohnALeet/workout_widget/raw/main/todays-workout.apk)** · Android 8 or later · no account, no internet permission
 
 | Today's workout | Weight log | Home screen widget |
 | :---: | :---: | :---: |
 | <img src="docs/app.png" width="260" alt="The app on a Monday: Push day, two of six exercises checked off, each with its weight"> | <img src="docs/weight-log.png" width="260" alt="The weight log for Incline DB press: 70 lb, a line chart and five dated entries"> | <img src="docs/widget.png" width="260" alt="Design preview of the home screen widget with six exercises and their weights"> |
+
+| Profiles | Workout editor |
+| :---: | :---: |
+| <img src="docs/profiles.png" width="260" alt="Edit workouts: three profiles, one loaded, with buttons to rename, share, delete, save, create and import, then the days of the week"> | <img src="docs/editor.png" width="260" alt="The editor for a Monday workout named Chest day, with arrows to reorder and a cross to remove each exercise"> |
 
 *The app's screens were captured in a desktop browser with sample weights. The widget picture is a design preview.*
 
@@ -17,7 +21,20 @@ A 6-day lifting plan on your Android home screen, with check-offs and a weight l
 - Checks off exercises, in the app or on the home screen widget.
 - Logs weights in lb for each lift, with a dated history and a line chart. Checking off an exercise logs its last weight again.
 - Lets you add your own exercises to any day, and remove any you don't want.
+- Saves whole weeks as profiles you can edit, load, rename, share and delete.
 - Backs up and restores your data as text you can send yourself.
+
+## Edit workouts and profiles
+
+Tap **Edit workouts** in the app, or **Edit** on the home screen widget.
+
+- **Save as new** copies the week you're looking at into a profile. **New blank** starts an empty one.
+- **Load** a profile by tapping it. The app and the widget both switch to it.
+- **In a profile**, open a day to name the workout and to add, change, reorder or remove exercises. A day with no exercises is a rest day.
+- **Share** sends a profile as text. The other person pastes it under **Import**.
+- **The built-in 6-day plan** can't be deleted. You can add and remove exercises in it, and save it as a profile to change everything else.
+
+Weights are kept by exercise name, so they carry over between profiles. Deleting a profile doesn't delete its weights.
 
 ## Install
 
@@ -25,7 +42,9 @@ A 6-day lifting plan on your Android home screen, with check-offs and a weight l
 2. Allow installs from your browser when Android asks. Play Protect may warn that it doesn't recognize the developer.
 3. Touch and hold the home screen, tap **Widgets**, and add **Today's Workout**.
 
-Your weights are saved only on your phone. Uninstalling the app erases them, so send yourself a backup first.
+To update, download the APK again and open it. Your data stays.
+
+Your weights and profiles are saved only on your phone. Uninstalling the app erases them, so send yourself a backup first.
 
 This is an early version. The screens and logic have automated tests, but it hasn't been tested on a physical phone yet.
 
@@ -35,11 +54,11 @@ This is an early version. The screens and logic have automated tests, but it has
 | --- | --- | --- |
 | Where | `todays-workout.apk`, source in [`android/`](android) | `widget.js` and `widget.json` |
 | Needs | Android 8 or later | The Claude app on Android 12 or later, on a plan with widgets |
-| Adding exercises | In the app | Edit `widget.js`, or ask Claude |
+| Custom workouts | Editor and profiles | Edit `widget.js`, or ask Claude |
 
 The Claude widget came first. Its code runs only inside the Claude app, so the Android app is a separate version with the same plans. The two don't share data.
 
-## Changing the plans
+## Changing the built-in plans
 
 Edit `PLAN` near the top of `widget.js`. Each exercise is `[name, sets × reps, rest]`, grouped by plan and by weekday (1 is Monday, 6 is Saturday). Keep the order the same across all three plans, because swaps and muscle labels go by position.
 

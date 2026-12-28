@@ -31,8 +31,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void share(final String text) {
             screen.runOnUiThread(new Runnable() {
                 @Override public void run() {
-                    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Today's Workout backup").putExtra(Intent.EXTRA_TEXT, text);
-                    screen.startActivity(Intent.createChooser(send, "Send a backup"));
+                    Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Today's Workout").putExtra(Intent.EXTRA_TEXT, text);
+                    screen.startActivity(Intent.createChooser(send, "Send with"));
                 }
             });
         }
@@ -58,10 +58,11 @@ public class MainActivity extends Activity {
     private void show() {
         if (!ready || wanted == null) return;
         List<String> p = wanted.getPathSegments();
+        boolean edit = "edit".equals(wanted.getHost());
         wanted = null;
         try {
             long day = Long.parseLong(p.get(0));
-            web.evaluateJavascript("openFrom(" + day + "," + (p.size() > 1 ? JSONObject.quote(p.get(1)) : "null") + ")", null);
+            web.evaluateJavascript("openFrom(" + day + "," + (p.size() > 1 ? JSONObject.quote(p.get(1)) : "null") + "," + edit + ")", null);
         } catch (RuntimeException e) { /* a link that is not ours: just show the app */ }
     }
 

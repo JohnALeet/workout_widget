@@ -35,8 +35,28 @@ final class Core {
 
     String plan() { String p = state.optString("plan", "A"); return p.length() == 1 && ORDER.contains(p) ? p : "A"; }
 
+    /** The loaded profile, or null for the built-in plan. */
+    private JSONObject profile() {
+        JSONObject all = state.optJSONObject("profiles");
+        String id = state.optString("active", "");
+        return all == null || id.isEmpty() ? null : all.optJSONObject(id);
+    }
+
+    private static JSONObject day(JSONObject profile, int wd) {
+        JSONObject days = profile.optJSONObject("days"), d = days == null ? null : days.optJSONObject(String.valueOf(wd));
+        return d == null ? new JSONObject() : d;
+    }
+
+    String planName() { JSONObject p = profile(); return p == null ? "Plan " + plan() : p.optString("name", "My plan"); }
+
     List<Lift> lifts(int wd) throws JSONException {
         List<Lift> out = new ArrayList<Lift>();
+        JSONObject profile = profile();
+        if (profile != null) {
+            JSONArray l = day(profile, wd).optJSONArray("l");
+            for (int i = 0; l != null && i < l.length(); i++) if (l.optJSONArray(i) != null) out.add(lift(l.getJSONArray(i)));
+            return out;
+        }
         String plan = plan();
         JSONObject swaps = part("swaps"), hidden = part("hidden"), plans = data.getJSONObject("PLAN");
         JSONArray own = plans.getJSONObject(plan).optJSONArray(String.valueOf(wd));
@@ -57,7 +77,15 @@ final class Core {
         return l;
     }
 
-    String title(int wd) throws JSONException { return data.getJSONObject("WORK").getJSONArray(String.valueOf(wd)).getString(0); }
+    private static final String[] DAYS = { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" };
+
+    String title(int wd) throws JSONException {
+        JSONObject profile = profile();
+        boolean rest = lifts(wd).isEmpty();
+        if (profile == null) return wd == 0 && !rest ? DAYS[0] : data.getJSONObject("WORK").getJSONArray(String.valueOf(wd)).getString(0);
+        String t = day(profile, wd).optString("t", "");
+        return rest ? "Rest day" : t.isEmpty() ? DAYS[wd] : t;
+    }
 
     boolean done(long day, String name) throws JSONException { return find(part("done").optJSONArray(String.valueOf(day)), name) >= 0; }
 

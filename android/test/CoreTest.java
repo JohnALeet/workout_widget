@@ -12,11 +12,11 @@ public class CoreTest {
         int n = 0, bad = 0; JSONArray out = c.getJSONArray("out");
         for (int i = 0; i < out.length(); i++) { JSONArray q = out.getJSONArray(i); Core k = new Core(plans, q.getString(0)); JSONArray want = q.getJSONArray(2); List<Core.Lift> got = k.lifts(q.getInt(1));
             boolean same = got.size() == want.length(); for (int j = 0; same && j < got.size(); j++) { Core.Lift l = got.get(j); JSONArray w = want.getJSONArray(j); String wt = k.weight(l.name); same = l.name.equals(w.getString(0)) && l.sets.equals(w.getString(1)) && l.rest.equals(w.getString(2)) && (w.isNull(3) ? wt == null : w.getString(3).equals(wt)); }
-            n++; if (!same) { bad++; System.out.println("FAIL list " + i); } }
+            JSONArray h = c.getJSONArray("titles").getJSONArray(i); same = same && k.title(q.getInt(1)).equals(h.getString(0)) && k.planName().equals(h.getString(1)); n++; if (!same) { bad++; System.out.println("FAIL list " + i); } }
         JSONArray t = c.getJSONArray("ticks");
         for (int i = 0; i < t.length(); i++) { JSONArray q = t.getJSONArray(i); Core k = new Core(plans, q.getString(0)); k.tick(q.getLong(1), q.getLong(1), q.getString(2)); n++; if (!canon(k.state).equals(canon(new JSONObject(q.getString(3))))) { bad++; System.out.println("FAIL tick " + i + "\n " + k.state + "\n " + q.getString(3)); } }
         JSONArray d = c.getJSONArray("days"); for (int i = 0; i < 7; i++) { n++; long day = d.getJSONArray(i).getLong(0); if (Core.weekday(day) != d.getJSONArray(i).getInt(1) || Core.monday(day) != d.getJSONArray(0).getLong(0)) { bad++; System.out.println("FAIL day " + i); } }
-        for (String junk : new String[] { null, "", "not json", "{\"plan\":5,\"done\":[1],\"weights\":3}" }) { n++; if (new Core(plans, junk).lifts(1).size() != 6) { bad++; System.out.println("FAIL junk"); } }
+        for (String junk : new String[] { null, "", "not json", "{\"active\":\"p7\",\"profiles\":[]}", "{\"plan\":5,\"done\":[1],\"weights\":3}" }) { n++; if (new Core(plans, junk).lifts(1).size() != 6) { bad++; System.out.println("FAIL junk"); } }
         System.out.println(n + " checks, " + bad + " failed");
     }
 }

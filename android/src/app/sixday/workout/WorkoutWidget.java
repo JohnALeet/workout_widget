@@ -11,7 +11,6 @@ import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.RemoteViews;
 import java.util.Calendar;
 import java.util.List;
@@ -75,9 +74,9 @@ public class WorkoutWidget extends AppWidgetProvider {
         return PendingIntent.getBroadcast(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static PendingIntent open(Context c, long day, String name) {
+    private static PendingIntent open(Context c, String what, long day, String name) {
         Intent i = new Intent(c, MainActivity.class).setAction(Intent.ACTION_VIEW).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP)
-            .setData(Uri.parse("workout://open/" + day + (name == null ? "" : "/" + Uri.encode(name))));
+            .setData(Uri.parse("workout://" + what + "/" + day + (name == null ? "" : "/" + Uri.encode(name))));
         return PendingIntent.getActivity(c, 0, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
@@ -106,18 +105,17 @@ public class WorkoutWidget extends AppWidgetProvider {
         for (Core.Lift l : lifts) if (core.done(day, l.name)) ticked++;
 
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
-        v.setTextViewText(R.id.sub, (day == today ? "Today" : "Preview") + " · Plan " + core.plan() + (ticked > 0 ? " · " + ticked + "/" + lifts.size() : ""));
-        v.setTextViewText(R.id.title, (wd == 0 && !rest ? "Sunday" : core.title(wd)).toUpperCase(Locale.US));
+        v.setTextViewText(R.id.sub, (day == today ? "Today" : "Preview") + " · " + core.planName() + (ticked > 0 ? " · " + ticked + "/" + lifts.size() : ""));
+        v.setTextViewText(R.id.title, core.title(wd).toUpperCase(Locale.US));
         v.setTextViewText(R.id.plate, name + "\n" + date);
         v.setContentDescription(R.id.plate, day == today ? "Today, " + name + " " + date : name + " " + date + ". Back to today");
-        v.setOnClickPendingIntent(R.id.head, open(c, day, null));
+        v.setOnClickPendingIntent(R.id.head, open(c, "open", day, null));
         v.setOnClickPendingIntent(R.id.prev, send(c, MOVE, "-1"));
         v.setOnClickPendingIntent(R.id.next, send(c, MOVE, "1"));
         v.setOnClickPendingIntent(R.id.plate, send(c, MOVE, "0"));
 
-        // header 58, margin 4, padding 28; a row is 46 and the line at the foot 24
-        int room = high > 0 ? high - 90 : 46 * 8, fit = Math.max(0, room / 46);
-        if (fit < lifts.size()) fit = Math.max(0, (room - 24) / 46);
+        // header 58, margin 4, padding 28, foot 36; a row is 46
+        int room = high > 0 ? high - 126 : 46 * 8, fit = Math.max(0, room / 46);
         fit = Math.min(fit, lifts.size());
         v.removeAllViews(R.id.rows);
         for (int i = 0; i < fit; i++) {
@@ -136,13 +134,13 @@ public class WorkoutWidget extends AppWidgetProvider {
             r.setTextViewText(R.id.pill, weight == null ? "+ lb" : weight);
             r.setTextColor(R.id.pill, weight == null ? 0xFFCDB8EC : 0xFF36E4F4);
             r.setContentDescription(R.id.pill, (weight == null ? "Add weight, " : "Weight " + weight + ", ") + l.name);
-            r.setOnClickPendingIntent(R.id.pill, open(c, day, l.name));
+            r.setOnClickPendingIntent(R.id.pill, open(c, "open", day, l.name));
             v.addView(R.id.rows, r);
         }
         int left = lifts.size() - fit;
-        v.setViewVisibility(R.id.more, rest || left > 0 ? View.VISIBLE : View.GONE);
-        v.setTextViewText(R.id.more, rest ? "Rest and recover" : left + " more in the app");
-        v.setOnClickPendingIntent(R.id.more, open(c, day, null));
+        v.setTextViewText(R.id.more, rest ? "Rest and recover" : left > 0 ? left + " more in the app" : "");
+        v.setOnClickPendingIntent(R.id.more, open(c, "open", day, null));
+        v.setOnClickPendingIntent(R.id.edit, open(c, "edit", day, null));
         return v;
     }
 }
