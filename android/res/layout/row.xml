@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="46dp" android:orientation="horizontal" android:gravity="center_vertical">
+    <LinearLayout android:id="@+id/tick" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:id="@+id/dot" android:layout_width="26dp" android:layout_height="26dp" android:background="@drawable/dot" android:gravity="center" android:textColor="#FFF2FB" android:textSize="13dp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:layout_marginRight="6dp" android:orientation="vertical">
+            <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFF2FB" android:textSize="14sp" android:fontFamily="sans-serif-medium" android:singleLine="true" android:ellipsize="end" />
+            <TextView android:id="@+id/meta" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#CDB8EC" android:textSize="12sp" android:singleLine="true" android:ellipsize="end" />
+        </LinearLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/pill" android:layout_width="52dp" android:layout_height="36dp" android:background="@drawable/pill" android:gravity="center" android:textColor="#CDB8EC" android:textSize="13dp" android:textStyle="bold" android:singleLine="true" />
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/card" android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="58dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:id="@+id/head" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+            <TextView android:id="@+id/sub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#CDB8EC" android:textSize="13sp" android:singleLine="true" android:ellipsize="end" />
+            <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFF2FB" android:textSize="24sp" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
+        </LinearLayout>
+        <TextView android:id="@+id/prev" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/ring" android:gravity="center" android:text="‹" android:textColor="#36E4F4" android:textSize="20dp" android:contentDescription="Previous day" />
+        <TextView android:id="@+id/plate" android:layout_width="58dp" android:layout_height="46dp" android:layout_marginLeft="6dp" android:layout_marginRight="6dp" android:background="@drawable/sun" android:gravity="center" android:textColor="#1A0B2E" android:textSize="15dp" android:textStyle="bold" android:maxLines="2" />
+        <TextView android:id="@+id/next" android:layout_width="36dp" android:layout_height="36dp" android:background="@drawable/ring" android:gravity="center" android:text="›" android:textColor="#36E4F4" android:textSize="20dp" android:contentDescription="Next day" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/more" android:layout_width="match_parent" android:layout_height="24dp" android:gravity="center" android:textColor="#36E4F4" android:textSize="13dp" android:singleLine="true" android:visibility="gone" />
+</LinearLayout>

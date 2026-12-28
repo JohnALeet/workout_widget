@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Today\'s Workout</string>
+    <string name="widget_about">Today\'s exercises, with check-offs and weights</string>
+    <style name="App" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/night</item>
+        <item name="android:statusBarColor">#2D1356</item>
+        <item name="android:navigationBarColor">#12081F</item>
+        <item name="android:colorAccent">#36E4F4</item>
+    </style>
+</resources>
