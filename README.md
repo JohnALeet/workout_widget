@@ -24,7 +24,7 @@ A 6-day lifting plan on your Android home screen, with check-offs, a weight log 
 - Saves whole weeks as profiles you can edit, load, rename, share and delete.
 - Backs up and restores your data as text you can send yourself.
 
-## Edit workouts and profiles
+## Edit workouts and profiles in the Android app
 
 Tap **Edit workouts** in the app, or **Edit** on the home screen widget.
 
@@ -36,7 +36,7 @@ Tap **Edit workouts** in the app, or **Edit** on the home screen widget.
 
 Weights are kept by exercise name, so they carry over between profiles. Deleting a profile doesn't delete its weights.
 
-## Install
+## Install the Android app
 
 1. On your phone, download the APK from the link above and open it.
 2. Allow installs from your browser when Android asks. Play Protect may warn that it doesn't recognize the developer.
@@ -48,13 +48,36 @@ Your weights and profiles are saved only on your phone. Uninstalling the app era
 
 This is an early version. The screens and logic have automated tests, but it hasn't been tested on a physical phone yet.
 
+## Claude widget
+
+This version runs inside the Claude app on Android.
+
+| Today's workout | Weight log |
+| :---: | :---: |
+| <img src="docs/claude-widget.png" width="260" alt="The Claude widget on a Monday: Push day, two of six exercises checked off, with weights, a swap button on each row and a pencil button at the bottom"> | <img src="docs/claude-widget-log.png" width="260" alt="The widget's weight log for Incline DB press: 70 lb, a line chart and five dated entries"> |
+
+| Plans | Edit a day | Edit an exercise |
+| :---: | :---: | :---: |
+| <img src="docs/claude-widget-plans.png" width="260" alt="The list of plans: built-in A, B and C, and two custom plans, Summer cut loaded and Hotel gym"> | <img src="docs/claude-widget-day.png" width="260" alt="Monday, named Chest day, with three exercises and buttons to add an exercise and name the day"> | <img src="docs/claude-widget-exercise.png" width="260" alt="Landmine twist with plus and minus buttons for sets, reps and rest, and buttons to rename, move and remove it"> |
+
+*Simulated previews with sample data. The phone's own font may look slightly different.*
+
+On the large widget, tap the pencil to edit:
+
+- **Copy to edit** saves a built-in plan as your own. **New plan** starts a blank one.
+- **Load** a plan by tapping it in the list. The switch button also cycles through your plans.
+- **Open a day** to name it and to add, change, reorder or remove exercises. You can type an exercise in one go, such as `Hip thrust 4 x 8-12 90 s`.
+
+Renaming an exercise moves its weight log to the new name.
+
 ## Two versions
 
 | | Android app | Claude widget |
 | --- | --- | --- |
 | Where | `todays-workout.apk`, source in [`android/`](android) | `widget.js` and `widget.json` |
 | Needs | Android 8 or later | The Claude app on Android 12 or later, on a plan with widgets |
-| Custom workouts | Editor and profiles | Edit `widget.js`, or ask Claude |
+| Custom workouts | Editor and profiles, up to 30 exercises a day | Editor and up to 6 plans of your own, 20 exercises a day |
+| Share a profile | Yes, as text | No |
 
 The Claude widget came first. Its code runs only inside the Claude app, so the Android app is a separate version with the same plans. The two don't share data.
 
