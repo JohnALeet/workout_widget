@@ -62,6 +62,10 @@ This version runs inside the Claude app on Android.
 
 *Simulated previews with sample data. The phone's own font may look slightly different.*
 
+- **Tap an exercise** to open its weight log, with a simple drawing of the lift's start and finish positions. The drawings are schematic, not a form check.
+- **Tap the circle** beside it to cross the exercise off. Tap again to undo.
+- **Four built-in plans**, A to D. Plan D is built from exercises Jeff Nippard recommends.
+
 On the large widget, tap the pencil to edit:
 
 - **Copy to edit** saves a built-in plan as your own. **New plan** starts a blank one.
@@ -74,15 +78,15 @@ Renaming an exercise moves its weight log to the new name.
 
 | | Android app | Claude widget |
 | --- | --- | --- |
-| Where | `todays-workout.apk`, source in [`android/`](android) | `widget.js` and `widget.json` |
+| Where | `todays-workout.apk`, source in [`android/`](android) | `widget.js` and `widget.json`, readable source in `widget.src.js` |
 | Needs | Android 8 or later | The Claude app on Android 12 or later, on a plan with widgets |
 | Custom workouts | Editor and up to 30 profiles | Editor and up to 6 plans of your own |
 | Share a profile | Yes, as text | No |
 
-The Claude widget came first. Its code runs only inside the Claude app, so the Android app is a separate version with the same plans. The two don't share data.
+The Claude widget came first. Its code runs only inside the Claude app, so the Android app is a separate version. The newest changes (Plan D, updated exercises in A, B and C, the lift drawings and the separate circle tap) are only in the Claude widget so far. The two don't share data.
 
 ## Changing the built-in plans
 
-Edit `PLAN` near the top of `widget.js`. Each exercise is `[name, sets × reps, rest]`, grouped by plan and by weekday (1 is Monday, 6 is Saturday). Keep the order the same across all three plans, because swaps and muscle labels go by position.
+Edit `PLAN` near the top of `widget.src.js`, then run `npm install` and `npm run pack` to rebuild `widget.js`. Don't edit `widget.js` by hand: it's packed to fit the 64 KB widget limit. Each exercise is `[name, sets × reps, rest]`, grouped by plan and by weekday (1 is Monday, 6 is Saturday). Keep the order the same across all four plans, because swaps and muscle labels go by position.
 
 To carry the change into the Android app, see [`android/README.md`](android/README.md).

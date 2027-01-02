@@ -1,0 +1,7 @@
+{
+  "name": "workout-widget",
+  "private": true,
+  "type": "commonjs",
+  "scripts": { "pack": "node pack.mjs" },
+  "devDependencies": { "terser": "^5.0.0" }
+}

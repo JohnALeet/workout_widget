@@ -1,6 +1,6 @@
 # Building the Android app
 
-- `assets/`: the app's screens (HTML, CSS, JS) and the plans. `plan.json` and `plan.js` hold the same data. Run `node makeplan.cjs` to make both again from `../widget.js`.
+- `assets/`: the app's screens (HTML, CSS, JS) and the plans. `plan.json` and `plan.js` hold the same data. Run `node makeplan.cjs` to make both again from `../widget.src.js`. The Claude widget has changed its plans and added a Plan D since these were last made, so check the app after you run it.
 - `src/`: the Android shell, the home screen widget, and `Core.java`, which reads the saved data by the same rules as `app.js`.
 - `res/` and `AndroidManifest.xml`: layouts, icon and settings.
 - `test/`: `ui.py` tests the screens (Playwright and Chrome), and `CoreTest.java` checks that the widget's logic matches the app's.
